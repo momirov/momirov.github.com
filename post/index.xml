@@ -2,19 +2,19 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Post-rsses on Vladimir Momirov</title>
-    <link>http://blog.vladimirm.com/post/index.xml</link>
+    <link>https://blog.vladimirm.com/post/index.xml</link>
     <description>Recent content in Post-rsses on Vladimir Momirov</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <lastBuildDate>Wed, 19 Oct 2016 12:52:06 +0200</lastBuildDate>
-    <atom:link href="http://blog.vladimirm.com/post/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://blog.vladimirm.com/post/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Fix kswapd0 using 100% CPU on Amazon EC2</title>
-      <link>http://blog.vladimirm.com/2016/10/fix-kswapd0-using-100-cpu-on-amazon-ec2</link>
+      <link>https://blog.vladimirm.com/2016/10/fix-kswapd0-using-100-cpu-on-amazon-ec2</link>
       <pubDate>Wed, 19 Oct 2016 12:52:06 +0200</pubDate>
       
-      <guid>http://blog.vladimirm.com/2016/10/fix-kswapd0-using-100-cpu-on-amazon-ec2</guid>
+      <guid>https://blog.vladimirm.com/2016/10/fix-kswapd0-using-100-cpu-on-amazon-ec2</guid>
       <description>&lt;p&gt;This problem affects me frequently since Ubuntu has released version 16.04.
 It has a bug with low memory systems. This is especially bad on instances with
 CPU credits, since this bug will eat them all. Adding swap file doesn&amp;rsquo;t help and one
@@ -36,10 +36,10 @@ this temporary reduces CPU usage, but it will go up again after some time.&lt;/p
     
     <item>
       <title>Basic postgresql benchmarking in 10 minutes with pgbench</title>
-      <link>http://blog.vladimirm.com/2013/11/basic-postgresql-benchmarking-in-10-minutes-with-pgbench/</link>
+      <link>https://blog.vladimirm.com/2013/11/basic-postgresql-benchmarking-in-10-minutes-with-pgbench/</link>
       <pubDate>Sat, 23 Nov 2013 00:00:00 +0000</pubDate>
       
-      <guid>http://blog.vladimirm.com/2013/11/basic-postgresql-benchmarking-in-10-minutes-with-pgbench/</guid>
+      <guid>https://blog.vladimirm.com/2013/11/basic-postgresql-benchmarking-in-10-minutes-with-pgbench/</guid>
       <description>
 
 &lt;h2 id=&#34;why-benchmark&#34;&gt;Why benchmark?&lt;/h2&gt;
@@ -51,7 +51,7 @@ enough resources to handle that many clients, etc, you get the picture.&lt;/p&gt
 &lt;h2 id=&#34;why-pgbench&#34;&gt;Why pgbench?&lt;/h2&gt;
 
 &lt;p&gt;For me there are two things: it is fast to setup, it is simple to use. You can checkout
-&lt;a href=&#34;http://www.postgresql.org/docs/9.1/static/pgbench.html&#34;&gt;pgbench page&lt;/a&gt; on
+&lt;a href=&#34;https://www.postgresql.org/docs/9.1/static/pgbench.html&#34;&gt;pgbench page&lt;/a&gt; on
 postgresql.org for all options and how it exactly works.&lt;/p&gt;
 
 &lt;h2 id=&#34;the-benchmark&#34;&gt;The benchmark&lt;/h2&gt;
@@ -80,7 +80,7 @@ factor 1000 because we will run the benchmark with max 1000 simultaneous connect
     &lt;canvas id=&#34;before&#34; width=&#34;950&#34; height=&#34;300&#34;&gt;&lt;/canvas&gt;
     
     &lt;script src=&#34;https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.3.0/Chart.js&#34;&gt;&lt;/script&gt;
-    &lt;script src=&#34;http://blog.vladimirm.com//js/beforeChart.js&#34;&gt;&lt;/script&gt;
+    &lt;script src=&#34;https://blog.vladimirm.com//js/beforeChart.js&#34;&gt;&lt;/script&gt;
     
 &lt;/div&gt;
 
@@ -92,7 +92,7 @@ also sweet spot for current configuration is around 50 concurrent connections. F
     &lt;canvas id=&#34;after&#34; width=&#34;950&#34; height=&#34;300&#34;&gt;&lt;/canvas&gt;
     
     &lt;script src=&#34;https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.3.0/Chart.js&#34;&gt;&lt;/script&gt;
-    &lt;script src=&#34;http://blog.vladimirm.com//js/afterChart.js&#34;&gt;&lt;/script&gt;
+    &lt;script src=&#34;https://blog.vladimirm.com//js/afterChart.js&#34;&gt;&lt;/script&gt;
     
 &lt;/div&gt;
 
@@ -105,10 +105,10 @@ also sweet spot for current configuration is around 50 concurrent connections. F
     
     <item>
       <title>Export files from MongoDB GridFS with directory paths</title>
-      <link>http://blog.vladimirm.com/2011/06/export-files-from-mongodb-gridfs-with-directory-paths/</link>
+      <link>https://blog.vladimirm.com/2011/06/export-files-from-mongodb-gridfs-with-directory-paths/</link>
       <pubDate>Sat, 04 Jun 2011 08:18:40 +0000</pubDate>
       
-      <guid>http://blog.vladimirm.com/2011/06/export-files-from-mongodb-gridfs-with-directory-paths/</guid>
+      <guid>https://blog.vladimirm.com/2011/06/export-files-from-mongodb-gridfs-with-directory-paths/</guid>
       <description>&lt;p&gt;MongoDB and GridFS are awesome, but I had to migrate some data to
 MySQL database. The biggest problem is that I used GridFS to store
 uploaded files. After unsuccessfully  searching online I decided to
@@ -139,10 +139,10 @@ directory structure in GridFS, it will create that directories too.&lt;/p&gt;
     
     <item>
       <title>Apache-like Nginx vhost layout</title>
-      <link>http://blog.vladimirm.com/2011/05/apache-like-nginx-vhost-layout/</link>
+      <link>https://blog.vladimirm.com/2011/05/apache-like-nginx-vhost-layout/</link>
       <pubDate>Wed, 11 May 2011 14:16:36 +0000</pubDate>
       
-      <guid>http://blog.vladimirm.com/2011/05/apache-like-nginx-vhost-layout/</guid>
+      <guid>https://blog.vladimirm.com/2011/05/apache-like-nginx-vhost-layout/</guid>
       <description>&lt;p&gt;I love how apache vhost files are organized under Debian. We have
 two directories, one with all available sites (sites-available) and
 one with enabled sites (sites-enabled), enabled sites are just a
@@ -290,10 +290,10 @@ site.&lt;/p&gt;
     
     <item>
       <title>Quickly enable gzip compression on Nginx</title>
-      <link>http://blog.vladimirm.com/2010/09/quickly-enable-gzip-compression-on-nginx/</link>
+      <link>https://blog.vladimirm.com/2010/09/quickly-enable-gzip-compression-on-nginx/</link>
       <pubDate>Thu, 16 Sep 2010 17:58:59 +0000</pubDate>
       
-      <guid>http://blog.vladimirm.com/2010/09/quickly-enable-gzip-compression-on-nginx/</guid>
+      <guid>https://blog.vladimirm.com/2010/09/quickly-enable-gzip-compression-on-nginx/</guid>
       <description>&lt;p&gt;I&amp;rsquo;ve noticed today that css and javascript files are not getting
 gziped on my Nginx server. Gzip was turned on and it was working
 for html files but we have to tell nginx what additional content we
@@ -319,10 +319,10 @@ you&amp;rsquo;re done.&lt;/p&gt;
     
     <item>
       <title>Better sprintf: CakePHP String::insert</title>
-      <link>http://blog.vladimirm.com/2010/09/better-sprintf-cakephp-stringinsert/</link>
+      <link>https://blog.vladimirm.com/2010/09/better-sprintf-cakephp-stringinsert/</link>
       <pubDate>Thu, 16 Sep 2010 16:32:57 +0000</pubDate>
       
-      <guid>http://blog.vladimirm.com/2010/09/better-sprintf-cakephp-stringinsert/</guid>
+      <guid>https://blog.vladimirm.com/2010/09/better-sprintf-cakephp-stringinsert/</guid>
       <description>&lt;p&gt;Today I was re-factoring my code a bit and in some places decided
 that string concatenation needs to go. Simple example:
 &lt;div class=&#34;highlight&#34; style=&#34;background: #272822&#34;&gt;&lt;pre style=&#34;line-height: 125%&#34;&gt;&lt;span&gt;&lt;/span&gt;&lt;span style=&#34;color: #75715e&#34;&gt;&amp;lt;?php&lt;/span&gt;
@@ -347,7 +347,7 @@ Easy answer is sprintf:
 &lt;/pre&gt;&lt;/div&gt;
 
 But this isn&amp;rsquo;t very descriptive.
-&lt;a href=&#34;http://api.cakephp.org/class/string#method-Stringinsert&#34;&gt;String::insert&lt;/a&gt;
+&lt;a href=&#34;https://api.cakephp.org/class/string#method-Stringinsert&#34;&gt;String::insert&lt;/a&gt;
 does it the proper way:
 &lt;div class=&#34;highlight&#34; style=&#34;background: #272822&#34;&gt;&lt;pre style=&#34;line-height: 125%&#34;&gt;&lt;span&gt;&lt;/span&gt;&lt;span style=&#34;color: #75715e&#34;&gt;&amp;lt;?php&lt;/span&gt;
   &lt;span style=&#34;color: #66d9ef&#34;&gt;echo&lt;/span&gt; &lt;span style=&#34;color: #f8f8f2&#34;&gt;$html&lt;/span&gt;&lt;span style=&#34;color: #f92672&#34;&gt;-&amp;gt;&lt;/span&gt;&lt;span style=&#34;color: #a6e22e&#34;&gt;link&lt;/span&gt;&lt;span style=&#34;color: #f8f8f2&#34;&gt;(&lt;/span&gt;
