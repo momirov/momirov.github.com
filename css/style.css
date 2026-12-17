@@ -51,7 +51,7 @@ margin-bottom: 20px;
 html, body { height: 100%; }
 
 body {
-	font:16px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font:16px/1 "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	color: #666;
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;
@@ -66,7 +66,7 @@ h1 {
 
 h2 {
 	font: italic 19px/1.3em Georgia,serif;
-	color: #bbb;
+	color: #767676;
 }
 
 .profile #wrapper {
@@ -101,9 +101,9 @@ h2 {
 .profile h2 {
 	font-size: 20px;
 	  font-weight: 300;
-	  color: #aaa;
+	  color: #767676;
 	  margin-top: 10px;
-	  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	  font-family: "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	  font-style: normal;
 
 }
@@ -125,7 +125,7 @@ nav.main-nav a {
 	top: 8px;
 	right: 6px;
 	padding: 8px 12px;
-	color: #5badf0;
+	color: #2b6cd4;
 	font-size: 13px;
 	/*font-weight: bold;*/
 	line-height: 1.35;
@@ -133,7 +133,7 @@ nav.main-nav a {
 
 }
 nav.main-nav a.cta {
-	background: #5badf0;
+	background: #2b6cd4;
 	color: #fff;
 	margin-left: 12px;
 }
@@ -165,11 +165,11 @@ a,
 #post-list li:hover .dates,
 #title:hover {
 	text-decoration: none;
-	color: #5badf0;
-	color: #5694f1;
+	color: #2b6cd4;
+	color: #2b6cd4;
 }
 
-p a { color: #5694f1; }
+p a { color: #2b6cd4; }
 
 /*Transitions*/
 a,
@@ -204,7 +204,7 @@ em, i { font-style: italic; }
 .description {
 	float: right;
 	font: italic 14px/1.4em Georgia,serif;
-	color: #aaa;
+	color: #767676;
 }
 
 
@@ -218,7 +218,7 @@ em, i { font-style: italic; }
 
 .home h2 {
 	font: italic 19px/1.3em Georgia,serif;
-	color: #bbb;
+	color: #767676;
 }
 
 .post header {
@@ -229,21 +229,21 @@ em, i { font-style: italic; }
 .post h1 {
 	margin-bottom: 20px;
 	color: #222;
-	font: 300 32px/1.4em "Helvetica Neue", Helvetica,Arial,sans-serif;
+	font: 300 32px/1.4em "Geist", "Helvetica Neue", Helvetica,Arial,sans-serif;
 }
 
 .post h2 {
 	margin-bottom: 40px;
-	  font: 300 24px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;
+	  font: 300 24px/1.5 "Geist", "Helvetica Neue",Helvetica,Arial,sans-serif;
 	  color: #111;
 }
 
 
 .post h2.headline {
 	/*font: italic 22px/1.3em Georgia,serif;*/
-	font: normal 13px/1.5em "Helvetica Neue",Helvetica,Arial,sans-serif;
+	font: normal 13px/1.5em "Geist", "Helvetica Neue",Helvetica,Arial,sans-serif;
 	margin: -5px 0 40px 0;
-	color: #b2b9be;
+	color: #767676;
 	  font-size: 13px;
 	  text-transform: uppercase;
 	  letter-spacing: 2px;
@@ -252,8 +252,8 @@ em, i { font-style: italic; }
 }
 
 #post-list h2 {
-	font: normal 17px/1.5em "Helvetica Neue",Helvetica,Arial,sans-serif;
-	color: #aaa;
+	font: normal 17px/1.5em "Geist", "Helvetica Neue",Helvetica,Arial,sans-serif;
+	color: #767676;
 	max-width: 400px;
 	margin-top: 2px;
 }
@@ -272,7 +272,7 @@ h6 {
 }
 
 p.small {
-	color: #bbb;
+	color: #767676;
 	font-size: 14px;
 	line-height: 1.5;
 	display: block;
@@ -392,15 +392,15 @@ Post List
 #post-list a {
 	color: #333;
 	display: block;
-	font: bold 19px/1.7 "Helvetica Neue",helvetica,Arial,sans-serif;
+	font: bold 19px/1.7 "Geist", "Helvetica Neue",helvetica,Arial,sans-serif;
 }
 
 #post-list .dates {
 	float: right;
 	position: relative;
 	top: 1px;
-	font: 300 17px/1.8 "Helvetica Neue",helvetica,Arial,sans-serif;
-	color: #bbb;
+	font: 300 17px/1.8 "Geist", "Helvetica Neue",helvetica,Arial,sans-serif;
+	color: #767676;
 }
 
 #post-list-footer {
@@ -419,9 +419,9 @@ Post List
 }
 
 #archive-link:hover {
-	background: #5694f1;
+	background: #2b6cd4;
 	color: #fff;
-	box-shadow: 0 0 0 1px #5694f1;
+	box-shadow: 0 0 0 1px #2b6cd4;
 }
 
 #archive-link span {
@@ -459,7 +459,7 @@ Post List
 }
 
 #post-meta div span {
-	color: #aaa;
+	color: #767676;
 	font-weight: 500;
 	display: block;
 }
@@ -549,7 +549,7 @@ h1.archive {
 
 h2.month {
 	width: 100%;
-	font: bold 13px/1 "Helvetica Neue",helvetica,Arial,sans-serif;
+	font: bold 13px/1 "Geist", "Helvetica Neue",helvetica,Arial,sans-serif;
 	text-transform: uppercase;
 	margin-top: 40px;
 	margin-bottom: 10px;
@@ -563,7 +563,7 @@ h2.month {
 
 #archive-list a {
 	display: block;
-	font: bold 17px/1.7 "Helvetica Neue",helvetica,Arial,sans-serif;
+	font: bold 17px/1.7 "Geist", "Helvetica Neue",helvetica,Arial,sans-serif;
 	color: #333;
 }
 
@@ -571,12 +571,12 @@ h2.month {
 	float: right;
 	position: relative;
 	top: 1px;
-	font: 300 17px/1.7 "Helvetica Neue",helvetica,Arial,sans-serif;
-	color: #bbb;
+	font: 300 17px/1.7 "Geist", "Helvetica Neue",helvetica,Arial,sans-serif;
+	color: #767676;
 }
 
 #archive-list li a:hover,#archive-list li:hover .dates {
-	color: #5694f1;
+	color: #2b6cd4;
 }
 
 #post-meta img.avatar {
@@ -591,13 +591,13 @@ h2.month {
 
 #post-list.archive.readmore h3{
 
-	  font: 400 20px "Helvetica Neue", Helvetica,Arial,sans-serif;
+	  font: 400 20px "Geist", "Helvetica Neue", Helvetica,Arial,sans-serif;
 	  margin-bottom: 30px;
 }
 
 #post-list.archive.readmore a{
-	font: 400 16px/1.6 "Helvetica Neue",helvetica,Arial,sans-serif;
-	color: #5694f1;
+	font: 400 16px/1.6 "Geist", "Helvetica Neue",helvetica,Arial,sans-serif;
+	color: #2b6cd4;
 }
 
 #post-list.archive.readmore a:hover{
@@ -605,13 +605,13 @@ h2.month {
 }
 
 #post-list.archive.readmore .dates{
-	font: 300 16px/1.6 "Helvetica Neue",helvetica,Arial,sans-serif;
+	font: 300 16px/1.6 "Geist", "Helvetica Neue",helvetica,Arial,sans-serif;
 }
 #sharing a.facebook {
   background: #4361b3;
 }
 #sharing a.twitter {
-  background: #4fafed;
+  background: #1876b8;
 }
 
 #sharing a {
@@ -655,14 +655,14 @@ h2.month {
 }
 
 a.symbol {
-    color: #cdd4da;
+    color: #8a949d;
     font-size: 2rem;
     text-decoration: none;
     margin-right: 0.3rem;
 }
 
 a.symbol:hover {
-    color: #BCD4DA;
+    color: #5f6a74;
 }
 
 code { 

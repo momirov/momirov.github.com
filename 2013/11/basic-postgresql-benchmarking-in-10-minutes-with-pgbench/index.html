@@ -14,6 +14,8 @@
 		
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/stream.css">
 		
+		<link rel="stylesheet" href="https://blog.vladimirm.com/css/fonts.css">
+		
 
 		
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/monosocialiconsfont.css">
@@ -65,16 +67,15 @@ postgresql.org for all options and how it exactly works.</p>
 8gb for the server and 2gb for a client. Both droplets are running Ubuntu 13.04 and
 postgresql 9.1 is installed from repos. Pgbench tables where initialized with scale
 factor 1000 because we will run the benchmark with max 1000 simultaneous connections.</p>
-<pre><code>pgbench -i -s 1000
-
- schemaname |     relname      | n_live_tup
-------------+------------------+------------
- public     | pgbench_accounts |  100000000
- public     | pgbench_tellers  |      10000
- public     | pgbench_branches |       1000
- public     | pgbench_history  |          0
-</code></pre>
-<p>Default configuration results:</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">pgbench -i -s 1000
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"> schemaname |     relname      | n_live_tup
+</span></span><span class="line"><span class="cl">------------+------------------+------------
+</span></span><span class="line"><span class="cl"> public     | pgbench_accounts |  100000000
+</span></span><span class="line"><span class="cl"> public     | pgbench_tellers  |      10000
+</span></span><span class="line"><span class="cl"> public     | pgbench_branches |       1000
+</span></span><span class="line"><span class="cl"> public     | pgbench_history  |          0
+</span></span></code></pre></div><p>Default configuration results:</p>
 <p><code>pgbench -c 10 -T 60</code></p>
 <div>
     <canvas id="before" width="950" height="300"></canvas>
@@ -203,8 +204,6 @@ also sweet spot for current configuration is around 50 concurrent connections. F
 
         <script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 <script src="https://blog.vladimirm.com/js/main.js"></script>
-<script src="https://blog.vladimirm.com/js/highlight.js"></script>
-<script>hljs.initHighlightingOnLoad();</script>
 
 
 

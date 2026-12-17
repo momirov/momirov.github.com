@@ -14,6 +14,8 @@
 		
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/stream.css">
 		
+		<link rel="stylesheet" href="https://blog.vladimirm.com/css/fonts.css">
+		
 
 		
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/monosocialiconsfont.css">
@@ -48,16 +50,16 @@ MySQL database. The biggest problem is that I used GridFS to store
 uploaded files. After unsuccessfully  searching online I decided to
 write my own bash export script. How to export all the files out of
 mongodb gridfs? Here&rsquo;s the script:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e">#! /bin/bash
-</span></span></span><span style="display:flex;"><span>_host<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>1:?Usage: gridfs host db<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>_db<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>2:?Usage: gridfs host db<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">while</span> read -r line; <span style="color:#66d9ef">do</span>
-</span></span><span style="display:flex;"><span>    file<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>echo <span style="color:#e6db74">&#34;</span>$line<span style="color:#e6db74">&#34;</span> | awk -F<span style="color:#e6db74">&#39;\t&#39;</span> <span style="color:#e6db74">&#39;{ print $1 }&#39;</span><span style="color:#66d9ef">)</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#f92672">[[</span> $file <span style="color:#f92672">==</span> <span style="color:#e6db74">&#39;connected to&#39;</span>* <span style="color:#f92672">]]</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#66d9ef">continue</span>
-</span></span><span style="display:flex;"><span>    directory<span style="color:#f92672">=</span><span style="color:#e6db74">${</span>file%/*<span style="color:#e6db74">}</span>
-</span></span><span style="display:flex;"><span>    mkdir -p $directory
-</span></span><span style="display:flex;"><span>    mongofiles -h $_host -db $_db get $file
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">done</span> &lt; &lt;<span style="color:#f92672">(</span>mongofiles -h $_host -db $_db list<span style="color:#f92672">)</span></span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="cp">#! /bin/bash
+</span></span></span><span class="line"><span class="cl"><span class="nv">_host</span><span class="o">=</span><span class="s2">&#34;</span><span class="si">${</span><span class="nv">1</span><span class="p">:?Usage: gridfs host db</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">_db</span><span class="o">=</span><span class="s2">&#34;</span><span class="si">${</span><span class="nv">2</span><span class="p">:?Usage: gridfs host db</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="k">while</span> <span class="nb">read</span> -r line<span class="p">;</span> <span class="k">do</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">file</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span> <span class="s2">&#34;</span><span class="nv">$line</span><span class="s2">&#34;</span> <span class="p">|</span> awk -F<span class="s1">&#39;\t&#39;</span> <span class="s1">&#39;{ print $1 }&#39;</span><span class="k">)</span>
+</span></span><span class="line"><span class="cl">    <span class="o">[[</span> <span class="nv">$file</span> <span class="o">==</span> <span class="s1">&#39;connected to&#39;</span>* <span class="o">]]</span> <span class="o">&amp;&amp;</span> <span class="k">continue</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">directory</span><span class="o">=</span><span class="si">${</span><span class="nv">file</span><span class="p">%/*</span><span class="si">}</span>
+</span></span><span class="line"><span class="cl">    mkdir -p <span class="nv">$directory</span>
+</span></span><span class="line"><span class="cl">    mongofiles -h <span class="nv">$_host</span> -db <span class="nv">$_db</span> get <span class="nv">$file</span>
+</span></span><span class="line"><span class="cl"><span class="k">done</span> &lt; &lt;<span class="o">(</span>mongofiles -h <span class="nv">$_host</span> -db <span class="nv">$_db</span> list<span class="o">)</span></span></span></code></pre></div>
 <p>Script takes two parameters, first one is the hostname of the
 mongodb instance and the second is database.</p>
 <p>For example: <code>./gridfs localhost scen</code> will export all files
@@ -146,8 +148,6 @@ directory structure in GridFS, it will create that directories too.</p>
 
         <script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 <script src="https://blog.vladimirm.com/js/main.js"></script>
-<script src="https://blog.vladimirm.com/js/highlight.js"></script>
-<script>hljs.initHighlightingOnLoad();</script>
 
 
 

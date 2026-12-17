@@ -15,6 +15,8 @@
 		
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/stream.css">
 		
+		<link rel="stylesheet" href="https://blog.vladimirm.com/css/fonts.css">
+		
 
 		
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/monosocialiconsfont.css">
@@ -66,14 +68,12 @@ CPU credits, since this bug will eat them all. Adding swap file doesn&rsquo;t he
 way to fix this issue on Amazon is to override udev rules from
 <code>/lib/udev/rules.d/40-vm-hotadd.rules.</code> and reboot the system after. Reboot is
 required.</p>
-<pre><code>touch /etc/udev/rules.d/40-vm-hotadd.rules
-reboot
-</code></pre>
-<p>When you login you can also drop caches to make the machine more responsive,
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">touch /etc/udev/rules.d/40-vm-hotadd.rules
+</span></span><span class="line"><span class="cl">reboot
+</span></span></code></pre></div><p>When you login you can also drop caches to make the machine more responsive,
 this temporary reduces CPU usage, but it will go up again after some time.</p>
-<pre><code>echo 1 &gt; /proc/sys/vm/drop_caches
-</code></pre>
-</div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nb">echo</span> <span class="m">1</span> &gt; /proc/sys/vm/drop_caches
+</span></span></code></pre></div></div>
             <a class="entry-date" href="https://blog.vladimirm.com/2016/10/fix-kswapd0-using-100-cpu-on-amazon-ec2/">12:52</a>
             
         </article>
@@ -106,16 +106,16 @@ MySQL database. The biggest problem is that I used GridFS to store
 uploaded files. After unsuccessfully  searching online I decided to
 write my own bash export script. How to export all the files out of
 mongodb gridfs? Here&rsquo;s the script:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e">#! /bin/bash
-</span></span></span><span style="display:flex;"><span>_host<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>1:?Usage: gridfs host db<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span>_db<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>2:?Usage: gridfs host db<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">while</span> read -r line; <span style="color:#66d9ef">do</span>
-</span></span><span style="display:flex;"><span>    file<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>echo <span style="color:#e6db74">&#34;</span>$line<span style="color:#e6db74">&#34;</span> | awk -F<span style="color:#e6db74">&#39;\t&#39;</span> <span style="color:#e6db74">&#39;{ print $1 }&#39;</span><span style="color:#66d9ef">)</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#f92672">[[</span> $file <span style="color:#f92672">==</span> <span style="color:#e6db74">&#39;connected to&#39;</span>* <span style="color:#f92672">]]</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#66d9ef">continue</span>
-</span></span><span style="display:flex;"><span>    directory<span style="color:#f92672">=</span><span style="color:#e6db74">${</span>file%/*<span style="color:#e6db74">}</span>
-</span></span><span style="display:flex;"><span>    mkdir -p $directory
-</span></span><span style="display:flex;"><span>    mongofiles -h $_host -db $_db get $file
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">done</span> &lt; &lt;<span style="color:#f92672">(</span>mongofiles -h $_host -db $_db list<span style="color:#f92672">)</span></span></span></code></pre></div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="cp">#! /bin/bash
+</span></span></span><span class="line"><span class="cl"><span class="nv">_host</span><span class="o">=</span><span class="s2">&#34;</span><span class="si">${</span><span class="nv">1</span><span class="p">:?Usage: gridfs host db</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nv">_db</span><span class="o">=</span><span class="s2">&#34;</span><span class="si">${</span><span class="nv">2</span><span class="p">:?Usage: gridfs host db</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="k">while</span> <span class="nb">read</span> -r line<span class="p">;</span> <span class="k">do</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">file</span><span class="o">=</span><span class="k">$(</span><span class="nb">echo</span> <span class="s2">&#34;</span><span class="nv">$line</span><span class="s2">&#34;</span> <span class="p">|</span> awk -F<span class="s1">&#39;\t&#39;</span> <span class="s1">&#39;{ print $1 }&#39;</span><span class="k">)</span>
+</span></span><span class="line"><span class="cl">    <span class="o">[[</span> <span class="nv">$file</span> <span class="o">==</span> <span class="s1">&#39;connected to&#39;</span>* <span class="o">]]</span> <span class="o">&amp;&amp;</span> <span class="k">continue</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">directory</span><span class="o">=</span><span class="si">${</span><span class="nv">file</span><span class="p">%/*</span><span class="si">}</span>
+</span></span><span class="line"><span class="cl">    mkdir -p <span class="nv">$directory</span>
+</span></span><span class="line"><span class="cl">    mongofiles -h <span class="nv">$_host</span> -db <span class="nv">$_db</span> get <span class="nv">$file</span>
+</span></span><span class="line"><span class="cl"><span class="k">done</span> &lt; &lt;<span class="o">(</span>mongofiles -h <span class="nv">$_host</span> -db <span class="nv">$_db</span> list<span class="o">)</span></span></span></code></pre></div>
 <p>Script takes two parameters, first one is the hostname of the
 mongodb instance and the second is database.</p>
 <p>For example: <code>./gridfs localhost scen</code> will export all files
@@ -161,17 +161,17 @@ into nginx conf directory (for me /opt/nginx/conf) and execute:</p></div>
 gziped on my Nginx server. Gzip was turned on and it was working
 for html files but we have to tell nginx what additional content we
 need gziped
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-nginx" data-lang="nginx"><span style="display:flex;"><span><span style="color:#66d9ef">gzip</span> <span style="color:#66d9ef">on</span>;
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">gzip_http_version</span> <span style="color:#ae81ff">1</span><span style="color:#e6db74">.1</span>;
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">gzip_comp_level</span> <span style="color:#ae81ff">5</span>; <span style="color:#75715e"># compression level, from 1-9, 9 = max
-</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">gzip_types</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">text/plain</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">text/css</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">application/x-javascript</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">text/xml</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">application/xml</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">application/xml+rss</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">text/javascript</span>;</span></span></code></pre></div></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-nginx" data-lang="nginx"><span class="line"><span class="cl"><span class="k">gzip</span> <span class="no">on</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">gzip_http_version</span> <span class="mi">1</span><span class="s">.1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">gzip_comp_level</span> <span class="mi">5</span><span class="p">;</span> <span class="c1"># compression level, from 1-9, 9 = max
+</span></span></span><span class="line"><span class="cl"><span class="k">gzip_types</span>
+</span></span><span class="line"><span class="cl">    <span class="s">text/plain</span>
+</span></span><span class="line"><span class="cl">    <span class="s">text/css</span>
+</span></span><span class="line"><span class="cl">    <span class="s">application/x-javascript</span>
+</span></span><span class="line"><span class="cl">    <span class="s">text/xml</span>
+</span></span><span class="line"><span class="cl">    <span class="s">application/xml</span>
+</span></span><span class="line"><span class="cl">    <span class="s">application/xml+rss</span>
+</span></span><span class="line"><span class="cl">    <span class="s">text/javascript</span><span class="p">;</span></span></span></code></pre></div></p>
 <p>Just paste this code in http section of the nginx.conf file and
 you&rsquo;re done.</p>
 </div>
@@ -184,40 +184,40 @@ you&rsquo;re done.</p>
             
             <div class="entry-body"><p>Today I was re-factoring my code a bit and in some places decided
 that string concatenation needs to go. Simple example:
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-php" data-lang="php"><span style="display:flex;"><span><span style="color:#f92672">&lt;?</span><span style="color:#a6e22e">php</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">echo</span> $html<span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">link</span>(
-</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">__</span>(<span style="color:#e6db74">&#39;Download&#39;</span>, <span style="color:#66d9ef">true</span>),
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;/&#39;</span><span style="color:#f92672">.</span>$material[<span style="color:#e6db74">&#39;dir&#39;</span>]<span style="color:#f92672">.</span><span style="color:#e6db74">&#39;/&#39;</span><span style="color:#f92672">.</span>$material[<span style="color:#e6db74">&#39;filename&#39;</span>]
-</span></span><span style="display:flex;"><span>  );
-</span></span><span style="display:flex;"><span><span style="color:#75715e">?&gt;</span><span style="color:#960050;background-color:#1e0010">
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl">  <span class="k">echo</span> <span class="nv">$html</span><span class="o">-&gt;</span><span class="na">link</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">__</span><span class="p">(</span><span class="s1">&#39;Download&#39;</span><span class="p">,</span> <span class="k">true</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">    <span class="s1">&#39;/&#39;</span><span class="o">.</span><span class="nv">$material</span><span class="p">[</span><span class="s1">&#39;dir&#39;</span><span class="p">]</span><span class="o">.</span><span class="s1">&#39;/&#39;</span><span class="o">.</span><span class="nv">$material</span><span class="p">[</span><span class="s1">&#39;filename&#39;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="cp">?&gt;</span><span class="err">
 </span></span></span></code></pre></div>
 Easy answer is sprintf:
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-php" data-lang="php"><span style="display:flex;"><span><span style="color:#f92672">&lt;?</span><span style="color:#a6e22e">php</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">echo</span> $html<span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">link</span>(
-</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">__</span>(<span style="color:#e6db74">&#39;Download&#39;</span>, <span style="color:#66d9ef">true</span>),
-</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">sprintf</span>(
-</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#39;/%s/%s&#39;</span>,
-</span></span><span style="display:flex;"><span>      $material[<span style="color:#e6db74">&#39;dir&#39;</span>],
-</span></span><span style="display:flex;"><span>      $material[<span style="color:#e6db74">&#39;filename&#39;</span>]
-</span></span><span style="display:flex;"><span>    )
-</span></span><span style="display:flex;"><span>  );
-</span></span><span style="display:flex;"><span><span style="color:#75715e">?&gt;</span><span style="color:#960050;background-color:#1e0010">
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl">  <span class="k">echo</span> <span class="nv">$html</span><span class="o">-&gt;</span><span class="na">link</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">__</span><span class="p">(</span><span class="s1">&#39;Download&#39;</span><span class="p">,</span> <span class="k">true</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">sprintf</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">      <span class="s1">&#39;/%s/%s&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$material</span><span class="p">[</span><span class="s1">&#39;dir&#39;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">      <span class="nv">$material</span><span class="p">[</span><span class="s1">&#39;filename&#39;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="p">)</span>
+</span></span><span class="line"><span class="cl">  <span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="cp">?&gt;</span><span class="err">
 </span></span></span></code></pre></div>
 But this isn&rsquo;t very descriptive.
 <a href="https://api.cakephp.org/class/string#method-Stringinsert">String::insert</a>
 does it the proper way:
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-php" data-lang="php"><span style="display:flex;"><span><span style="color:#f92672">&lt;?</span><span style="color:#a6e22e">php</span>
-</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">echo</span> $html<span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">link</span>(
-</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">__</span>(<span style="color:#e6db74">&#39;Download&#39;</span>, <span style="color:#66d9ef">true</span>),
-</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">String</span><span style="color:#f92672">::</span><span style="color:#a6e22e">insert</span>(
-</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#39;/:dir/:name&#39;</span>,
-</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">array</span>(
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#39;dir&#39;</span> <span style="color:#f92672">=&gt;</span> $material[<span style="color:#e6db74">&#39;dir&#39;</span>],
-</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#39;name&#39;</span> <span style="color:#f92672">=&gt;</span> $material[<span style="color:#e6db74">&#39;filename&#39;</span>]
-</span></span><span style="display:flex;"><span>      )
-</span></span><span style="display:flex;"><span>    )
-</span></span><span style="display:flex;"><span>  );
-</span></span><span style="display:flex;"><span><span style="color:#75715e">?&gt;</span><span style="color:#960050;background-color:#1e0010">
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
+</span></span><span class="line"><span class="cl">  <span class="k">echo</span> <span class="nv">$html</span><span class="o">-&gt;</span><span class="na">link</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">__</span><span class="p">(</span><span class="s1">&#39;Download&#39;</span><span class="p">,</span> <span class="k">true</span><span class="p">),</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">String</span><span class="o">::</span><span class="na">insert</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">      <span class="s1">&#39;/:dir/:name&#39;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="k">array</span><span class="p">(</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;dir&#39;</span> <span class="o">=&gt;</span> <span class="nv">$material</span><span class="p">[</span><span class="s1">&#39;dir&#39;</span><span class="p">],</span>
+</span></span><span class="line"><span class="cl">        <span class="s1">&#39;name&#39;</span> <span class="o">=&gt;</span> <span class="nv">$material</span><span class="p">[</span><span class="s1">&#39;filename&#39;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">      <span class="p">)</span>
+</span></span><span class="line"><span class="cl">    <span class="p">)</span>
+</span></span><span class="line"><span class="cl">  <span class="p">);</span>
+</span></span><span class="line"><span class="cl"><span class="cp">?&gt;</span><span class="err">
 </span></span></span></code></pre></div>
 Now that&rsquo;s elegance.</p>
 </div>
@@ -266,8 +266,6 @@ Now that&rsquo;s elegance.</p>
 
     <script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 <script src="https://blog.vladimirm.com/js/main.js"></script>
-<script src="https://blog.vladimirm.com/js/highlight.js"></script>
-<script>hljs.initHighlightingOnLoad();</script>
 
 
 

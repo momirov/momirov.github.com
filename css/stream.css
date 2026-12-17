@@ -1,7 +1,7 @@
 .day + .day { margin-top: 60px; }
 
 .stream .day-date {
-	font: 300 17px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font: 300 17px/1.5 "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	color: #767676;
 	border-bottom: 1px solid #eee;
 	padding-bottom: 10px;
@@ -11,15 +11,15 @@
 .entry + .entry { margin-top: 45px; }
 
 .entry .entry-title {
-	font: bold 22px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font: bold 22px/1.4 "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	letter-spacing: 0;
 	margin-bottom: 12px;
 }
 .entry-title a { color: #333; }
-.entry-title a:hover, .entry-date:hover { color: #5694f1; }
+.entry-title a:hover, .entry-date:hover { color: #2b6cd4; }
 
 .entry-date {
-	font: 300 14px/1.8 "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font: 300 14px/1.8 "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	color: #767676;
 }
 
@@ -29,7 +29,19 @@
 .entry-body ul, .entry-body ol { margin-bottom: 20px; }
 .entry-body ol li { list-style-type: decimal; }
 .entry-body h2 {
-	font: bold 18px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+	font: bold 18px/1.5 "Geist", "Helvetica Neue", Helvetica, Arial, sans-serif;
 	color: #333;
 	margin: 30px 0 12px;
 }
+
+/* Article pages. The #post-body prefix outranks the theme's .post rules. */
+.post { margin: 20px 0 0; }
+#post-body h2 { margin: 48px 0 12px; }
+#post-body h3 { margin: 32px 0 8px; }
+.entry-body h3 { margin: 24px 0 8px; font-size: 16px; }
+#post-body > :first-child { margin-top: 0; }
+#post-body ul, #post-body ol { margin-bottom: 20px; }
+#post-body canvas { margin: 8px 0 28px; }
+.highlight { margin: 20px 0; }
+
+#post-list.readmore { margin-top: 60px; }

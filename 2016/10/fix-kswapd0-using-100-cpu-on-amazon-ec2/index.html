@@ -14,6 +14,8 @@
 		
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/stream.css">
 		
+		<link rel="stylesheet" href="https://blog.vladimirm.com/css/fonts.css">
+		
 
 		
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/monosocialiconsfont.css">
@@ -49,14 +51,12 @@ CPU credits, since this bug will eat them all. Adding swap file doesn&rsquo;t he
 way to fix this issue on Amazon is to override udev rules from
 <code>/lib/udev/rules.d/40-vm-hotadd.rules.</code> and reboot the system after. Reboot is
 required.</p>
-<pre><code>touch /etc/udev/rules.d/40-vm-hotadd.rules
-reboot
-</code></pre>
-<p>When you login you can also drop caches to make the machine more responsive,
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">touch /etc/udev/rules.d/40-vm-hotadd.rules
+</span></span><span class="line"><span class="cl">reboot
+</span></span></code></pre></div><p>When you login you can also drop caches to make the machine more responsive,
 this temporary reduces CPU usage, but it will go up again after some time.</p>
-<pre><code>echo 1 &gt; /proc/sys/vm/drop_caches
-</code></pre>
-</div>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nb">echo</span> <span class="m">1</span> &gt; /proc/sys/vm/drop_caches
+</span></span></code></pre></div></div>
                 <a class="entry-date" href="https://blog.vladimirm.com/2016/10/fix-kswapd0-using-100-cpu-on-amazon-ec2/">October 19, 2016 · 12:52</a>
             </article>
             <ul id="post-list" class="archive readmore">
@@ -139,8 +139,6 @@ this temporary reduces CPU usage, but it will go up again after some time.</p>
 
         <script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 <script src="https://blog.vladimirm.com/js/main.js"></script>
-<script src="https://blog.vladimirm.com/js/highlight.js"></script>
-<script>hljs.initHighlightingOnLoad();</script>
 
 
 

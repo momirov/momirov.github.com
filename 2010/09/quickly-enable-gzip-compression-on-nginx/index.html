@@ -14,6 +14,8 @@
 		
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/stream.css">
 		
+		<link rel="stylesheet" href="https://blog.vladimirm.com/css/fonts.css">
+		
 
 		
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/monosocialiconsfont.css">
@@ -47,17 +49,17 @@
 gziped on my Nginx server. Gzip was turned on and it was working
 for html files but we have to tell nginx what additional content we
 need gziped
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-nginx" data-lang="nginx"><span style="display:flex;"><span><span style="color:#66d9ef">gzip</span> <span style="color:#66d9ef">on</span>;
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">gzip_http_version</span> <span style="color:#ae81ff">1</span><span style="color:#e6db74">.1</span>;
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">gzip_comp_level</span> <span style="color:#ae81ff">5</span>; <span style="color:#75715e"># compression level, from 1-9, 9 = max
-</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">gzip_types</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">text/plain</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">text/css</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">application/x-javascript</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">text/xml</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">application/xml</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">application/xml+rss</span>
-</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">text/javascript</span>;</span></span></code></pre></div></p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-nginx" data-lang="nginx"><span class="line"><span class="cl"><span class="k">gzip</span> <span class="no">on</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">gzip_http_version</span> <span class="mi">1</span><span class="s">.1</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="k">gzip_comp_level</span> <span class="mi">5</span><span class="p">;</span> <span class="c1"># compression level, from 1-9, 9 = max
+</span></span></span><span class="line"><span class="cl"><span class="k">gzip_types</span>
+</span></span><span class="line"><span class="cl">    <span class="s">text/plain</span>
+</span></span><span class="line"><span class="cl">    <span class="s">text/css</span>
+</span></span><span class="line"><span class="cl">    <span class="s">application/x-javascript</span>
+</span></span><span class="line"><span class="cl">    <span class="s">text/xml</span>
+</span></span><span class="line"><span class="cl">    <span class="s">application/xml</span>
+</span></span><span class="line"><span class="cl">    <span class="s">application/xml+rss</span>
+</span></span><span class="line"><span class="cl">    <span class="s">text/javascript</span><span class="p">;</span></span></span></code></pre></div></p>
 <p>Just paste this code in http section of the nginx.conf file and
 you&rsquo;re done.</p>
 </div>
@@ -143,8 +145,6 @@ you&rsquo;re done.</p>
 
         <script src="//ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
 <script src="https://blog.vladimirm.com/js/main.js"></script>
-<script src="https://blog.vladimirm.com/js/highlight.js"></script>
-<script>hljs.initHighlightingOnLoad();</script>
 
 
 
