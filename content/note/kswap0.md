@@ -2,6 +2,7 @@
 description = ""
 date = "2016-10-19T12:52:06+02:00"
 title = "Fix kswapd0 using 100% CPU on Amazon EC2"
+url = "/2016/10/fix-kswapd0-using-100-cpu-on-amazon-ec2/"
 
 +++
 
