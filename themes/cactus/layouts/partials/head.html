@@ -8,7 +8,9 @@
 		{{ with .Site.Params.description }}<meta name="description" content="{{ . }}">{{ end }}
 		{{ hugo.Generator }}
 		<title>{{ if .IsHome }}{{ .Title }}{{ else }}{{ partial "label.html" . }} &middot; {{ .Site.Title }}{{ end }}</title>
-		<link rel="shortcut icon" href="{{ .Site.BaseURL }}images/favicon.ico">
+		<link rel="icon" href="{{ .Site.BaseURL }}favicon.ico" sizes="32x32">
+		<link rel="icon" href="{{ .Site.BaseURL }}favicon.svg" type="image/svg+xml">
+		<link rel="apple-touch-icon" href="{{ .Site.BaseURL }}apple-touch-icon.png">
 		<link rel="stylesheet" href="{{ .Site.BaseURL }}css/style.css">
 		<link rel="stylesheet" href="{{ .Site.BaseURL }}css/highlight.css">
 		{{ range .Site.Params.customCSS }}
