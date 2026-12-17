@@ -2,18 +2,18 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Vladimir Momirov</title>
-    <link>http://blog.vladimirm.com/categories/nginx/index.xml</link>
+    <link>https://blog.vladimirm.com/categories/nginx/index.xml</link>
     <description>Recent content on Vladimir Momirov</description>
     <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
-    <atom:link href="http://blog.vladimirm.com/categories/nginx/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://blog.vladimirm.com/categories/nginx/index.xml" rel="self" type="application/rss+xml" />
     
     <item>
       <title>Apache-like Nginx vhost layout</title>
-      <link>http://blog.vladimirm.com/2011/05/apache-like-nginx-vhost-layout/</link>
+      <link>https://blog.vladimirm.com/2011/05/apache-like-nginx-vhost-layout/</link>
       <pubDate>Wed, 11 May 2011 14:16:36 +0000</pubDate>
       
-      <guid>http://blog.vladimirm.com/2011/05/apache-like-nginx-vhost-layout/</guid>
+      <guid>https://blog.vladimirm.com/2011/05/apache-like-nginx-vhost-layout/</guid>
       <description>&lt;p&gt;I love how apache vhost files are organized under Debian. We have
 two directories, one with all available sites (sites-available) and
 one with enabled sites (sites-enabled), enabled sites are just a
@@ -161,10 +161,10 @@ site.&lt;/p&gt;
     
     <item>
       <title>Quickly enable gzip compression on Nginx</title>
-      <link>http://blog.vladimirm.com/2010/09/quickly-enable-gzip-compression-on-nginx/</link>
+      <link>https://blog.vladimirm.com/2010/09/quickly-enable-gzip-compression-on-nginx/</link>
       <pubDate>Thu, 16 Sep 2010 17:58:59 +0000</pubDate>
       
-      <guid>http://blog.vladimirm.com/2010/09/quickly-enable-gzip-compression-on-nginx/</guid>
+      <guid>https://blog.vladimirm.com/2010/09/quickly-enable-gzip-compression-on-nginx/</guid>
       <description>&lt;p&gt;I&amp;rsquo;ve noticed today that css and javascript files are not getting
 gziped on my Nginx server. Gzip was turned on and it was working
 for html files but we have to tell nginx what additional content we
