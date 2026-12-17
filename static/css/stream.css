@@ -33,3 +33,15 @@
 	color: #333;
 	margin: 30px 0 12px;
 }
+
+/* Article pages. The #post-body prefix outranks the theme's .post rules. */
+.post { margin: 20px 0 0; }
+#post-body h2 { margin: 48px 0 12px; }
+#post-body h3 { margin: 32px 0 8px; }
+.entry-body h3 { margin: 24px 0 8px; font-size: 16px; }
+#post-body > :first-child { margin-top: 0; }
+#post-body ul, #post-body ol { margin-bottom: 20px; }
+#post-body canvas { margin: 8px 0 28px; }
+.highlight { margin: 20px 0; }
+
+#post-list.readmore { margin-top: 60px; }
