@@ -13,10 +13,14 @@ way to fix this issue on Amazon is to override udev rules from
 ``/lib/udev/rules.d/40-vm-hotadd.rules.`` and reboot the system after. Reboot is
 required.
 
-    touch /etc/udev/rules.d/40-vm-hotadd.rules
-    reboot
+```bash
+touch /etc/udev/rules.d/40-vm-hotadd.rules
+reboot
+```
 
 When you login you can also drop caches to make the machine more responsive,
 this temporary reduces CPU usage, but it will go up again after some time.
 
-    echo 1 > /proc/sys/vm/drop_caches
+```bash
+echo 1 > /proc/sys/vm/drop_caches
+```

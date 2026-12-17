@@ -27,14 +27,16 @@ For this benchmark I used 2 droplets on
 postgresql 9.1 is installed from repos. Pgbench tables where initialized with scale
 factor 1000 because we will run the benchmark with max 1000 simultaneous connections.
 
-    pgbench -i -s 1000
+```text
+pgbench -i -s 1000
 
-     schemaname |     relname      | n_live_tup
-    ------------+------------------+------------
-     public     | pgbench_accounts |  100000000
-     public     | pgbench_tellers  |      10000
-     public     | pgbench_branches |       1000
-     public     | pgbench_history  |          0
+ schemaname |     relname      | n_live_tup
+------------+------------------+------------
+ public     | pgbench_accounts |  100000000
+ public     | pgbench_tellers  |      10000
+ public     | pgbench_branches |       1000
+ public     | pgbench_history  |          0
+```
 
 
 Default configuration results:
