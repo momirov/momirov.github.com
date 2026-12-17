@@ -33,7 +33,7 @@ Easy answer is sprintf:
 ?>
 {{< /highlight >}}
 But this isn't very descriptive.
-[String::insert](http://api.cakephp.org/class/string#method-Stringinsert)
+[String::insert](https://api.cakephp.org/class/string#method-Stringinsert)
 does it the proper way:
 {{< highlight php >}}
 <?php

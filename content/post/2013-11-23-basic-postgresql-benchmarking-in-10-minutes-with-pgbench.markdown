@@ -3,7 +3,6 @@ author: Vladimir
 categories: postgresql
 comments: true
 date: 2013-11-23T00:00:00Z
-published: true
 title: Basic postgresql benchmarking in 10 minutes with pgbench
 url: /2013/11/basic-postgresql-benchmarking-in-10-minutes-with-pgbench/
 ---
@@ -17,7 +16,7 @@ enough resources to handle that many clients, etc, you get the picture.
 ## Why pgbench?
 
 For me there are two things: it is fast to setup, it is simple to use. You can checkout
-[pgbench page](http://www.postgresql.org/docs/9.1/static/pgbench.html) on
+[pgbench page](https://www.postgresql.org/docs/9.1/static/pgbench.html) on
 postgresql.org for all options and how it exactly works.
 
 ## The benchmark
@@ -43,13 +42,13 @@ Default configuration results:
 
 ```pgbench -c 10 -T 60```
 
-{{% chart id="before" width="950" height="300" js="/js/beforeChart.js" %}}
+{{< chart id="before" width="950" height="300" js="/js/beforeChart.js" >}}
 
 Shown on Y axis is number of successful connections in 60 seconds, on the X axis client number. Chart shows us that we hit a limit of 100 concurent connections and
 also sweet spot for current configuration is around 50 concurrent connections. For the sake of benchmark we raised Postgresql connection limit to 1000. We didn't do any other tweaks.
 
 
-{{% chart id="after" width="950" height="300" js="/js/afterChart.js" %}}
+{{< chart id="after" width="950" height="300" js="/js/afterChart.js" >}}
 
 ## Conclusion
 

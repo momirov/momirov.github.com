@@ -1,12 +1,8 @@
 # Site settings
-baseurl = "http://blog.vladimirm.com/"
-languageCode = "en-us"
+baseURL = "https://blog.vladimirm.com/"
+locale = "en-us"
 title = "Vladimir Momirov"
-theme = "hugo-cactus-theme"
-# Enter your tracking code to enable Google Analytics
-googleAnalytics = "UA-18578779-3"
-# Disable comments by leaving disqusShortname empty
-disqusShortname = ""
+theme = "cactus"
 
 [params]
 	name = "Vladimir Momirov"
@@ -46,7 +42,7 @@ disqusShortname = ""
   socialIconStyle = "circle"
 
 # Add additional social link entries underneath
-[social]
+[params.social]
     github   = "https://github.com/momirov"
     twitter  = "https://twitter.com/svemirov"
     email    = "mailto:&#98;&#x6c;&#111;&#103;&#64;&#x76;&#108;&#97;&#x64;&#x69;&#x6d;&#105;&#x72;&#x6d;&#46;&#99;&#x6f;&#x6d;"

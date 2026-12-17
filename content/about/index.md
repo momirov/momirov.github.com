@@ -4,4 +4,4 @@ title = "About"
 hidden = true
 +++
 
-Hi I'm Vladimir Momirov, web developer currently based in Novi Sad, Serbia. I'm employed at [Saturized](http://www.saturized.com), we are working on exciting projects with awesome people.
+Hi I'm Vladimir Momirov, web developer currently based in Novi Sad, Serbia. I'm employed at [Saturized](https://www.saturized.com), we are working on exciting projects with awesome people.
