@@ -59,7 +59,7 @@
 }
 
 /* Compact header on the homepage and list pages */
-.profile #wrapper { padding-top: 20px; }
+.profile #wrapper { padding-top: 32px; }
 .profile #header { margin-bottom: 32px; padding-bottom: 24px; }
 .profile #avatar { width: 56px; height: 56px; margin-bottom: 12px; }
 .profile h2 { margin-top: 4px; font-size: 16px; }
