@@ -45,3 +45,15 @@
 .highlight { margin: 20px 0; }
 
 #post-list.readmore { margin-top: 60px; }
+
+/* Width and text size go together: 600px of 18px text is about 72 characters a line.
+   Phones keep the 16px base size. */
+#wrapper, #wrapper.home, .profile #wrapper { max-width: 680px; }
+
+@media screen and (min-width: 541px) {
+	.entry-body, #post-body { font-size: 18px; }
+	.entry-body :not(pre) > code, #post-body :not(pre) > code { font-size: 17px; }
+	.entry .entry-title { font-size: 24px; }
+	.entry-body h2 { font-size: 20px; }
+	.entry-body h3 { font-size: 18px; }
+}
