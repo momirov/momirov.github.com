@@ -1,11 +1,19 @@
-<ul id="post-list">
-    {{ range where .Paginator.Pages "Params.hidden" "ne" "true" }}
-    {{ $url := replace .Permalink .Site.BaseURL "" }}
-        {{ if ne $url "about/" }}
-            <li>
-                <a href='{{ .Permalink }}'><aside class="dates">{{ .Date.Format "Jan 2" }}</aside></a>
-                <a href='{{ .Permalink }}'>{{ .Title }} <h2>{{ .Description | markdownify }}</h2></a>
-            </li>
+<div class="stream">
+    {{ range (where .Paginator.Pages "Params.hidden" "ne" true).GroupByDate "January 2, 2006" }}
+    <section class="day">
+        <h2 class="day-date">{{ .Key }}</h2>
+        {{ range .Pages }}
+        <article class="entry">
+            {{ if .Title }}<h3 class="entry-title"><a href="{{ .Permalink }}">{{ .Title }}</a></h3>{{ end }}
+            {{ if eq .Type "note" }}
+            <div class="entry-body">{{ .Content }}</div>
+            <a class="entry-date" href="{{ .Permalink }}">{{ .Date.Format "15:04" }}</a>
+            {{ else }}
+            <div class="entry-body">{{ range findRE `(?s)<p>.*?</p>` .Content 1 }}{{ . | safeHTML }}{{ end }}</div>
+            <a class="entry-more" href="{{ .Permalink }}">[... {{ lang.FormatNumber 0 .WordCount }} words]</a>
+            {{ end }}
+        </article>
         {{ end }}
+    </section>
     {{ end }}
-</ul>
+</div>

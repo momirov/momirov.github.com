@@ -1,0 +1,17 @@
+{{ partial "head.html" . }}
+    <body>
+        {{ partial "nav.html" . }}
+
+        <section id="wrapper">
+            <article class="entry">
+                {{ with .Title }}<h1 class="entry-title">{{ . }}</h1>{{ end }}
+                <div class="entry-body">{{ .Content }}</div>
+                <a class="entry-date" href="{{ .Permalink }}">{{ .Date.Format "January 2, 2006 · 15:04" }}</a>
+            </article>
+            {{ partial "latest-posts.html" . }}
+            {{ partial "footer.html" . }}
+        </section>
+
+        {{ partial "js.html" . }}
+    </body>
+</html>

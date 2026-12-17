@@ -1,4 +1,4 @@
-{{ $_ := .Paginate (where .Site.RegularPages "Type" "post") }}
+{{ $_ := .Paginate (where .Site.RegularPages "Type" "in" (slice "post" "note")) }}
 	{{ partial "head.html" . }}
 	<body>
     {{ partial "nav.html" . }}
