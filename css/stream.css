@@ -1,0 +1,35 @@
+.day + .day { margin-top: 60px; }
+
+.stream .day-date {
+	font: 300 17px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+	color: #767676;
+	border-bottom: 1px solid #eee;
+	padding-bottom: 10px;
+	margin-bottom: 25px;
+}
+
+.entry + .entry { margin-top: 45px; }
+
+.entry .entry-title {
+	font: bold 22px/1.4 "Helvetica Neue", Helvetica, Arial, sans-serif;
+	letter-spacing: 0;
+	margin-bottom: 12px;
+}
+.entry-title a { color: #333; }
+.entry-title a:hover, .entry-date:hover { color: #5694f1; }
+
+.entry-date {
+	font: 300 14px/1.8 "Helvetica Neue", Helvetica, Arial, sans-serif;
+	color: #767676;
+}
+
+.entry-more { font-size: 15px; }
+
+.entry-body { line-height: 1.7; overflow-wrap: break-word; }
+.entry-body ul, .entry-body ol { margin-bottom: 20px; }
+.entry-body ol li { list-style-type: decimal; }
+.entry-body h2 {
+	font: bold 18px/1.5 "Helvetica Neue", Helvetica, Arial, sans-serif;
+	color: #333;
+	margin: 30px 0 12px;
+}

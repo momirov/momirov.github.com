@@ -12,6 +12,8 @@
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/style.css">
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/highlight.css">
 		
+		<link rel="stylesheet" href="https://blog.vladimirm.com/css/stream.css">
+		
 
 		
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/monosocialiconsfont.css">
@@ -50,17 +52,43 @@
 </div>
 
 	<section id="wrapper" class="home">
-		<ul id="post-list">
+		<div class="stream">
     
-    
+    <section class="day">
+        <h2 class="day-date">June 4, 2011</h2>
         
-            <li>
-                <a href='https://blog.vladimirm.com/2011/06/export-files-from-mongodb-gridfs-with-directory-paths/'><aside class="dates">Jun 4</aside></a>
-                <a href='https://blog.vladimirm.com/2011/06/export-files-from-mongodb-gridfs-with-directory-paths/'>Export files from MongoDB GridFS with directory paths <h2></h2></a>
-            </li>
+        <article class="entry">
+            <h3 class="entry-title"><a href="https://blog.vladimirm.com/2011/06/export-files-from-mongodb-gridfs-with-directory-paths/">Export files from MongoDB GridFS with directory paths</a></h3>
+            
+            <div class="entry-body"><p>MongoDB and GridFS are awesome, but I had to migrate some data to
+MySQL database. The biggest problem is that I used GridFS to store
+uploaded files. After unsuccessfully  searching online I decided to
+write my own bash export script. How to export all the files out of
+mongodb gridfs? Here&rsquo;s the script:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e">#! /bin/bash
+</span></span></span><span style="display:flex;"><span>_host<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>1:?Usage: gridfs host db<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>_db<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>2:?Usage: gridfs host db<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">while</span> read -r line; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>    file<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>echo <span style="color:#e6db74">&#34;</span>$line<span style="color:#e6db74">&#34;</span> | awk -F<span style="color:#e6db74">&#39;\t&#39;</span> <span style="color:#e6db74">&#39;{ print $1 }&#39;</span><span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">[[</span> $file <span style="color:#f92672">==</span> <span style="color:#e6db74">&#39;connected to&#39;</span>* <span style="color:#f92672">]]</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#66d9ef">continue</span>
+</span></span><span style="display:flex;"><span>    directory<span style="color:#f92672">=</span><span style="color:#e6db74">${</span>file%/*<span style="color:#e6db74">}</span>
+</span></span><span style="display:flex;"><span>    mkdir -p $directory
+</span></span><span style="display:flex;"><span>    mongofiles -h $_host -db $_db get $file
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">done</span> &lt; &lt;<span style="color:#f92672">(</span>mongofiles -h $_host -db $_db list<span style="color:#f92672">)</span></span></span></code></pre></div>
+<p>Script takes two parameters, first one is the hostname of the
+mongodb instance and the second is database.</p>
+<p>For example: <code>./gridfs localhost scen</code> will export all files
+from scen database on localhost to current directory, if you have
+directory structure in GridFS, it will create that directories too.</p>
+</div>
+            <a class="entry-date" href="https://blog.vladimirm.com/2011/06/export-files-from-mongodb-gridfs-with-directory-paths/">08:18</a>
+            
+        </article>
         
+    </section>
     
-</ul>
+</div>
+
         <nav id="post-nav">
     
 </nav>

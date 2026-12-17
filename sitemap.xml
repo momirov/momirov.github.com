@@ -5,7 +5,7 @@
     <loc>https://blog.vladimirm.com/2016/10/fix-kswapd0-using-100-cpu-on-amazon-ec2/</loc>
     <lastmod>2016-10-19T12:52:06+02:00</lastmod>
   </url><url>
-    <loc>https://blog.vladimirm.com/post/</loc>
+    <loc>https://blog.vladimirm.com/note/</loc>
     <lastmod>2016-10-19T12:52:06+02:00</lastmod>
   </url><url>
     <loc>https://blog.vladimirm.com/</loc>
@@ -21,6 +21,9 @@
     <lastmod>2013-11-23T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://blog.vladimirm.com/categories/postgresql/</loc>
+    <lastmod>2013-11-23T00:00:00+00:00</lastmod>
+  </url><url>
+    <loc>https://blog.vladimirm.com/post/</loc>
     <lastmod>2013-11-23T00:00:00+00:00</lastmod>
   </url><url>
     <loc>https://blog.vladimirm.com/2011/06/export-files-from-mongodb-gridfs-with-directory-paths/</loc>

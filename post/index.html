@@ -12,6 +12,8 @@
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/style.css">
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/highlight.css">
 		
+		<link rel="stylesheet" href="https://blog.vladimirm.com/css/stream.css">
+		
 
 		
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/monosocialiconsfont.css">
@@ -50,57 +52,48 @@
 </div>
 
 	<section id="wrapper" class="home">
-		<ul id="post-list">
+		<div class="stream">
     
-    
+    <section class="day">
+        <h2 class="day-date">November 23, 2013</h2>
         
-            <li>
-                <a href='https://blog.vladimirm.com/2016/10/fix-kswapd0-using-100-cpu-on-amazon-ec2/'><aside class="dates">Oct 19</aside></a>
-                <a href='https://blog.vladimirm.com/2016/10/fix-kswapd0-using-100-cpu-on-amazon-ec2/'>Fix kswapd0 using 100% CPU on Amazon EC2 <h2></h2></a>
-            </li>
+        <article class="entry">
+            <h3 class="entry-title"><a href="https://blog.vladimirm.com/2013/11/basic-postgresql-benchmarking-in-10-minutes-with-pgbench/">Basic postgresql benchmarking in 10 minutes with pgbench</a></h3>
+            
+            <div class="entry-body"><p>Benchmark can be used beforehand to uncover hidden problems. Maybe I forgot to increase
+connection limit of 100 for a server that is expecting high load, maybe there is not
+enough resources to handle that many clients, etc, you get the picture.</p></div>
+            <a class="entry-more" href="https://blog.vladimirm.com/2013/11/basic-postgresql-benchmarking-in-10-minutes-with-pgbench/">[... 252 words]</a>
+            
+        </article>
         
+    </section>
     
-    
+    <section class="day">
+        <h2 class="day-date">May 11, 2011</h2>
         
-            <li>
-                <a href='https://blog.vladimirm.com/2013/11/basic-postgresql-benchmarking-in-10-minutes-with-pgbench/'><aside class="dates">Nov 23</aside></a>
-                <a href='https://blog.vladimirm.com/2013/11/basic-postgresql-benchmarking-in-10-minutes-with-pgbench/'>Basic postgresql benchmarking in 10 minutes with pgbench <h2></h2></a>
-            </li>
+        <article class="entry">
+            <h3 class="entry-title"><a href="https://blog.vladimirm.com/2011/05/apache-like-nginx-vhost-layout/">Apache-like Nginx vhost layout</a></h3>
+            
+            <div class="entry-body"><p>I love how apache vhost files are organized under Debian. We have
+two directories, one with all available sites (sites-available) and
+one with enabled sites (sites-enabled), enabled sites are just a
+symlink to conf file in sites-available directory. So if we want to
+enable one site just symlink it to sites-enabled directory and
+reload nginx, also when we need to disable a site we only delete
+the symlink for that vhost from sites-enabled. Because we only
+deleted symlink conf file remains if we want to enable that site
+again. All commands below are executed with root privileges! First
+thing first, we need to create directories for our config files, go
+into nginx conf directory (for me /opt/nginx/conf) and execute:</p></div>
+            <a class="entry-more" href="https://blog.vladimirm.com/2011/05/apache-like-nginx-vhost-layout/">[... 470 words]</a>
+            
+        </article>
         
+    </section>
     
-    
-        
-            <li>
-                <a href='https://blog.vladimirm.com/2011/06/export-files-from-mongodb-gridfs-with-directory-paths/'><aside class="dates">Jun 4</aside></a>
-                <a href='https://blog.vladimirm.com/2011/06/export-files-from-mongodb-gridfs-with-directory-paths/'>Export files from MongoDB GridFS with directory paths <h2></h2></a>
-            </li>
-        
-    
-    
-        
-            <li>
-                <a href='https://blog.vladimirm.com/2011/05/apache-like-nginx-vhost-layout/'><aside class="dates">May 11</aside></a>
-                <a href='https://blog.vladimirm.com/2011/05/apache-like-nginx-vhost-layout/'>Apache-like Nginx vhost layout <h2></h2></a>
-            </li>
-        
-    
-    
-        
-            <li>
-                <a href='https://blog.vladimirm.com/2010/09/quickly-enable-gzip-compression-on-nginx/'><aside class="dates">Sep 16</aside></a>
-                <a href='https://blog.vladimirm.com/2010/09/quickly-enable-gzip-compression-on-nginx/'>Quickly enable gzip compression on Nginx <h2></h2></a>
-            </li>
-        
-    
-    
-        
-            <li>
-                <a href='https://blog.vladimirm.com/2010/09/better-sprintf-cakephp-stringinsert/'><aside class="dates">Sep 16</aside></a>
-                <a href='https://blog.vladimirm.com/2010/09/better-sprintf-cakephp-stringinsert/'>Better sprintf: CakePHP String::insert <h2></h2></a>
-            </li>
-        
-    
-</ul>
+</div>
+
         <nav id="post-nav">
     
 </nav>

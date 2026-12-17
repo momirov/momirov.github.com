@@ -6,10 +6,6 @@
 		<description>Recent content in Tags on Vladimir Momirov</description>
 		<generator>Hugo</generator>
 		<language>en-us</language>
-		
-		
-		
-		
-			<atom:link href="https://blog.vladimirm.com/tags/index.xml" rel="self" type="application/rss+xml" />
+		<atom:link href="https://blog.vladimirm.com/tags/index.xml" rel="self" type="application/rss+xml" />
 	</channel>
 </rss>

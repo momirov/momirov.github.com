@@ -1,4 +1,4 @@
-    <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en-us">
 	<head>
 		<meta charset="utf-8">
@@ -12,6 +12,8 @@
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/style.css">
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/highlight.css">
 		
+		<link rel="stylesheet" href="https://blog.vladimirm.com/css/stream.css">
+		
 
 		
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/monosocialiconsfont.css">
@@ -23,7 +25,7 @@
 	</head>
 
     <body>
-       <nav class="main-nav">
+        <nav class="main-nav">
 	
 	
 		<a href='https://blog.vladimirm.com/'> <span class="arrow">←</span>Home</a>
@@ -39,17 +41,9 @@
 </nav>
 
         <section id="wrapper">
-            <article class="post">
-                <header>
-                    <h1>Fix kswapd0 using 100% CPU on Amazon EC2</h1>
-                    <h2 class="headline">
-                    October 19, 2016 
-                    <br>
-                    
-                    </h2>
-                </header>
-                <section id="post-body">
-                    <p>This problem affects me frequently since Ubuntu has released version 16.04.
+            <article class="entry">
+                <h1 class="entry-title">Fix kswapd0 using 100% CPU on Amazon EC2</h1>
+                <div class="entry-body"><p>This problem affects me frequently since Ubuntu has released version 16.04.
 It has a bug with low memory systems. This is especially bad on instances with
 CPU credits, since this bug will eat them all. Adding swap file doesn&rsquo;t help and one
 way to fix this issue on Amazon is to override udev rules from
@@ -62,75 +56,51 @@ reboot
 this temporary reduces CPU usage, but it will go up again after some time.</p>
 <pre><code>echo 1 &gt; /proc/sys/vm/drop_caches
 </code></pre>
-
-                </section>
+</div>
+                <a class="entry-date" href="https://blog.vladimirm.com/2016/10/fix-kswapd0-using-100-cpu-on-amazon-ec2/">October 19, 2016 · 12:52</a>
             </article>
-            <footer id="post-meta" class="clearfix">
-                <a href="https://twitter.com/svemirov">
-                        <img class="avatar" src="https://blog.vladimirm.com/images/avatar.png">
-                        <div>
-                            <span class="dark">Vladimir Momirov</span>
-                            <span>A passionate web developer.</span>
-                        </div>
-                    </a>
-                <section id="sharing">
-                    <a class="twitter" href="https://twitter.com/intent/tweet?text=https%3a%2f%2fblog.vladimirm.com%2f2016%2f10%2ffix-kswapd0-using-100-cpu-on-amazon-ec2%2f - Fix%20kswapd0%20using%20100%25%20CPU%20on%20Amazon%20EC2 by @svemirov"><span class="icon-twitter"> Tweet</span></a>
-
-<a class="facebook" href="#" onclick="
-    window.open(
-      'https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(location.href),
-      'facebook-share-dialog',
-      'width=626,height=436');
-    return false;"><span class="icon-facebook-rect"> Share</span>
-</a>
-
-                </section>
-            </footer>
-
-            
-
             <ul id="post-list" class="archive readmore">
     <h3>Read more</h3>
     
     
         
         <li>
-            <a href="https://blog.vladimirm.com/2016/10/fix-kswapd0-using-100-cpu-on-amazon-ec2/">Fix kswapd0 using 100% CPU on Amazon EC2<aside class="dates">Oct 19</aside></a>
+            <a href="https://blog.vladimirm.com/2016/10/fix-kswapd0-using-100-cpu-on-amazon-ec2/"><aside class="dates">Oct 19, 2016</aside>Fix kswapd0 using 100% CPU on Amazon EC2</a>
         </li>
         
    
     
         
         <li>
-            <a href="https://blog.vladimirm.com/2013/11/basic-postgresql-benchmarking-in-10-minutes-with-pgbench/">Basic postgresql benchmarking in 10 minutes with pgbench<aside class="dates">Nov 23</aside></a>
+            <a href="https://blog.vladimirm.com/2013/11/basic-postgresql-benchmarking-in-10-minutes-with-pgbench/"><aside class="dates">Nov 23, 2013</aside>Basic postgresql benchmarking in 10 minutes with pgbench</a>
         </li>
         
    
     
         
         <li>
-            <a href="https://blog.vladimirm.com/2011/06/export-files-from-mongodb-gridfs-with-directory-paths/">Export files from MongoDB GridFS with directory paths<aside class="dates">Jun 4</aside></a>
+            <a href="https://blog.vladimirm.com/2011/06/export-files-from-mongodb-gridfs-with-directory-paths/"><aside class="dates">Jun 4, 2011</aside>Export files from MongoDB GridFS with directory paths</a>
         </li>
         
    
     
         
         <li>
-            <a href="https://blog.vladimirm.com/2011/05/apache-like-nginx-vhost-layout/">Apache-like Nginx vhost layout<aside class="dates">May 11</aside></a>
+            <a href="https://blog.vladimirm.com/2011/05/apache-like-nginx-vhost-layout/"><aside class="dates">May 11, 2011</aside>Apache-like Nginx vhost layout</a>
         </li>
         
    
     
         
         <li>
-            <a href="https://blog.vladimirm.com/2010/09/quickly-enable-gzip-compression-on-nginx/">Quickly enable gzip compression on Nginx<aside class="dates">Sep 16</aside></a>
+            <a href="https://blog.vladimirm.com/2010/09/quickly-enable-gzip-compression-on-nginx/"><aside class="dates">Sep 16, 2010</aside>Quickly enable gzip compression on Nginx</a>
         </li>
         
    
     
         
         <li>
-            <a href="https://blog.vladimirm.com/2010/09/better-sprintf-cakephp-stringinsert/">Better sprintf: CakePHP String::insert<aside class="dates">Sep 16</aside></a>
+            <a href="https://blog.vladimirm.com/2010/09/better-sprintf-cakephp-stringinsert/"><aside class="dates">Sep 16, 2010</aside>Better sprintf: CakePHP String::insert</a>
         </li>
         
    

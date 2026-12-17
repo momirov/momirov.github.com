@@ -6,19 +6,14 @@
 		<description>Recent content in Postgresql on Vladimir Momirov</description>
 		<generator>Hugo</generator>
 		<language>en-us</language>
-		
-		
-		
-		
-			<lastBuildDate>Sat, 23 Nov 2013 00:00:00 +0000</lastBuildDate>
-		
-			<atom:link href="https://blog.vladimirm.com/categories/postgresql/index.xml" rel="self" type="application/rss+xml" />
-			<item>
-				<title>Basic postgresql benchmarking in 10 minutes with pgbench</title>
-				<link>https://blog.vladimirm.com/2013/11/basic-postgresql-benchmarking-in-10-minutes-with-pgbench/</link>
-				<pubDate>Sat, 23 Nov 2013 00:00:00 +0000</pubDate>
-				<guid>https://blog.vladimirm.com/2013/11/basic-postgresql-benchmarking-in-10-minutes-with-pgbench/</guid>
-				<description>&lt;h2 id=&#34;why-benchmark&#34;&gt;Why benchmark?&lt;/h2&gt;&#xA;&lt;p&gt;Benchmark can be used beforehand to uncover hidden problems. Maybe I forgot to increase&#xA;connection limit of 100 for a server that is expecting high load, maybe there is not&#xA;enough resources to handle that many clients, etc, you get the picture.&lt;/p&gt;&#xA;&lt;h2 id=&#34;why-pgbench&#34;&gt;Why pgbench?&lt;/h2&gt;&#xA;&lt;p&gt;For me there are two things: it is fast to setup, it is simple to use. You can checkout&#xA;&lt;a href=&#34;https://www.postgresql.org/docs/9.1/static/pgbench.html&#34;&gt;pgbench page&lt;/a&gt; on&#xA;postgresql.org for all options and how it exactly works.&lt;/p&gt;</description>
-			</item>
+		<lastBuildDate>Sat, 23 Nov 2013 00:00:00 +0000</lastBuildDate>
+		<atom:link href="https://blog.vladimirm.com/categories/postgresql/index.xml" rel="self" type="application/rss+xml" />
+		<item>
+			<title>Basic postgresql benchmarking in 10 minutes with pgbench</title>
+			<link>https://blog.vladimirm.com/2013/11/basic-postgresql-benchmarking-in-10-minutes-with-pgbench/</link>
+			<pubDate>Sat, 23 Nov 2013 00:00:00 +0000</pubDate>
+			<guid>https://blog.vladimirm.com/2013/11/basic-postgresql-benchmarking-in-10-minutes-with-pgbench/</guid>
+			<description>&lt;h2 id=&#34;why-benchmark&#34;&gt;Why benchmark?&lt;/h2&gt;&#xA;&lt;p&gt;Benchmark can be used beforehand to uncover hidden problems. Maybe I forgot to increase&#xA;connection limit of 100 for a server that is expecting high load, maybe there is not&#xA;enough resources to handle that many clients, etc, you get the picture.&lt;/p&gt;&#xA;&lt;h2 id=&#34;why-pgbench&#34;&gt;Why pgbench?&lt;/h2&gt;&#xA;&lt;p&gt;For me there are two things: it is fast to setup, it is simple to use. You can checkout&#xA;&lt;a href=&#34;https://www.postgresql.org/docs/9.1/static/pgbench.html&#34;&gt;pgbench page&lt;/a&gt; on&#xA;postgresql.org for all options and how it exactly works.&lt;/p&gt;</description>
+		</item>
 	</channel>
 </rss>

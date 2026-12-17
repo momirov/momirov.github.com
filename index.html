@@ -13,6 +13,8 @@
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/style.css">
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/highlight.css">
 		
+		<link rel="stylesheet" href="https://blog.vladimirm.com/css/stream.css">
+		
 
 		
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/monosocialiconsfont.css">
@@ -50,57 +52,183 @@
 </div>
 
     <section id="wrapper" class="home">
-        <ul id="post-list">
+        <div class="stream">
     
-    
+    <section class="day">
+        <h2 class="day-date">October 19, 2016</h2>
         
-            <li>
-                <a href='https://blog.vladimirm.com/2016/10/fix-kswapd0-using-100-cpu-on-amazon-ec2/'><aside class="dates">Oct 19</aside></a>
-                <a href='https://blog.vladimirm.com/2016/10/fix-kswapd0-using-100-cpu-on-amazon-ec2/'>Fix kswapd0 using 100% CPU on Amazon EC2 <h2></h2></a>
-            </li>
+        <article class="entry">
+            <h3 class="entry-title"><a href="https://blog.vladimirm.com/2016/10/fix-kswapd0-using-100-cpu-on-amazon-ec2/">Fix kswapd0 using 100% CPU on Amazon EC2</a></h3>
+            
+            <div class="entry-body"><p>This problem affects me frequently since Ubuntu has released version 16.04.
+It has a bug with low memory systems. This is especially bad on instances with
+CPU credits, since this bug will eat them all. Adding swap file doesn&rsquo;t help and one
+way to fix this issue on Amazon is to override udev rules from
+<code>/lib/udev/rules.d/40-vm-hotadd.rules.</code> and reboot the system after. Reboot is
+required.</p>
+<pre><code>touch /etc/udev/rules.d/40-vm-hotadd.rules
+reboot
+</code></pre>
+<p>When you login you can also drop caches to make the machine more responsive,
+this temporary reduces CPU usage, but it will go up again after some time.</p>
+<pre><code>echo 1 &gt; /proc/sys/vm/drop_caches
+</code></pre>
+</div>
+            <a class="entry-date" href="https://blog.vladimirm.com/2016/10/fix-kswapd0-using-100-cpu-on-amazon-ec2/">12:52</a>
+            
+        </article>
         
+    </section>
     
-    
+    <section class="day">
+        <h2 class="day-date">November 23, 2013</h2>
         
-            <li>
-                <a href='https://blog.vladimirm.com/2013/11/basic-postgresql-benchmarking-in-10-minutes-with-pgbench/'><aside class="dates">Nov 23</aside></a>
-                <a href='https://blog.vladimirm.com/2013/11/basic-postgresql-benchmarking-in-10-minutes-with-pgbench/'>Basic postgresql benchmarking in 10 minutes with pgbench <h2></h2></a>
-            </li>
+        <article class="entry">
+            <h3 class="entry-title"><a href="https://blog.vladimirm.com/2013/11/basic-postgresql-benchmarking-in-10-minutes-with-pgbench/">Basic postgresql benchmarking in 10 minutes with pgbench</a></h3>
+            
+            <div class="entry-body"><p>Benchmark can be used beforehand to uncover hidden problems. Maybe I forgot to increase
+connection limit of 100 for a server that is expecting high load, maybe there is not
+enough resources to handle that many clients, etc, you get the picture.</p></div>
+            <a class="entry-more" href="https://blog.vladimirm.com/2013/11/basic-postgresql-benchmarking-in-10-minutes-with-pgbench/">[... 252 words]</a>
+            
+        </article>
         
+    </section>
     
-    
+    <section class="day">
+        <h2 class="day-date">June 4, 2011</h2>
         
-            <li>
-                <a href='https://blog.vladimirm.com/2011/06/export-files-from-mongodb-gridfs-with-directory-paths/'><aside class="dates">Jun 4</aside></a>
-                <a href='https://blog.vladimirm.com/2011/06/export-files-from-mongodb-gridfs-with-directory-paths/'>Export files from MongoDB GridFS with directory paths <h2></h2></a>
-            </li>
+        <article class="entry">
+            <h3 class="entry-title"><a href="https://blog.vladimirm.com/2011/06/export-files-from-mongodb-gridfs-with-directory-paths/">Export files from MongoDB GridFS with directory paths</a></h3>
+            
+            <div class="entry-body"><p>MongoDB and GridFS are awesome, but I had to migrate some data to
+MySQL database. The biggest problem is that I used GridFS to store
+uploaded files. After unsuccessfully  searching online I decided to
+write my own bash export script. How to export all the files out of
+mongodb gridfs? Here&rsquo;s the script:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e">#! /bin/bash
+</span></span></span><span style="display:flex;"><span>_host<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>1:?Usage: gridfs host db<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span>_db<span style="color:#f92672">=</span><span style="color:#e6db74">&#34;</span><span style="color:#e6db74">${</span>2:?Usage: gridfs host db<span style="color:#e6db74">}</span><span style="color:#e6db74">&#34;</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">while</span> read -r line; <span style="color:#66d9ef">do</span>
+</span></span><span style="display:flex;"><span>    file<span style="color:#f92672">=</span><span style="color:#66d9ef">$(</span>echo <span style="color:#e6db74">&#34;</span>$line<span style="color:#e6db74">&#34;</span> | awk -F<span style="color:#e6db74">&#39;\t&#39;</span> <span style="color:#e6db74">&#39;{ print $1 }&#39;</span><span style="color:#66d9ef">)</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">[[</span> $file <span style="color:#f92672">==</span> <span style="color:#e6db74">&#39;connected to&#39;</span>* <span style="color:#f92672">]]</span> <span style="color:#f92672">&amp;&amp;</span> <span style="color:#66d9ef">continue</span>
+</span></span><span style="display:flex;"><span>    directory<span style="color:#f92672">=</span><span style="color:#e6db74">${</span>file%/*<span style="color:#e6db74">}</span>
+</span></span><span style="display:flex;"><span>    mkdir -p $directory
+</span></span><span style="display:flex;"><span>    mongofiles -h $_host -db $_db get $file
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">done</span> &lt; &lt;<span style="color:#f92672">(</span>mongofiles -h $_host -db $_db list<span style="color:#f92672">)</span></span></span></code></pre></div>
+<p>Script takes two parameters, first one is the hostname of the
+mongodb instance and the second is database.</p>
+<p>For example: <code>./gridfs localhost scen</code> will export all files
+from scen database on localhost to current directory, if you have
+directory structure in GridFS, it will create that directories too.</p>
+</div>
+            <a class="entry-date" href="https://blog.vladimirm.com/2011/06/export-files-from-mongodb-gridfs-with-directory-paths/">08:18</a>
+            
+        </article>
         
+    </section>
     
-    
+    <section class="day">
+        <h2 class="day-date">May 11, 2011</h2>
         
-            <li>
-                <a href='https://blog.vladimirm.com/2011/05/apache-like-nginx-vhost-layout/'><aside class="dates">May 11</aside></a>
-                <a href='https://blog.vladimirm.com/2011/05/apache-like-nginx-vhost-layout/'>Apache-like Nginx vhost layout <h2></h2></a>
-            </li>
+        <article class="entry">
+            <h3 class="entry-title"><a href="https://blog.vladimirm.com/2011/05/apache-like-nginx-vhost-layout/">Apache-like Nginx vhost layout</a></h3>
+            
+            <div class="entry-body"><p>I love how apache vhost files are organized under Debian. We have
+two directories, one with all available sites (sites-available) and
+one with enabled sites (sites-enabled), enabled sites are just a
+symlink to conf file in sites-available directory. So if we want to
+enable one site just symlink it to sites-enabled directory and
+reload nginx, also when we need to disable a site we only delete
+the symlink for that vhost from sites-enabled. Because we only
+deleted symlink conf file remains if we want to enable that site
+again. All commands below are executed with root privileges! First
+thing first, we need to create directories for our config files, go
+into nginx conf directory (for me /opt/nginx/conf) and execute:</p></div>
+            <a class="entry-more" href="https://blog.vladimirm.com/2011/05/apache-like-nginx-vhost-layout/">[... 470 words]</a>
+            
+        </article>
         
+    </section>
     
-    
+    <section class="day">
+        <h2 class="day-date">September 16, 2010</h2>
         
-            <li>
-                <a href='https://blog.vladimirm.com/2010/09/quickly-enable-gzip-compression-on-nginx/'><aside class="dates">Sep 16</aside></a>
-                <a href='https://blog.vladimirm.com/2010/09/quickly-enable-gzip-compression-on-nginx/'>Quickly enable gzip compression on Nginx <h2></h2></a>
-            </li>
+        <article class="entry">
+            <h3 class="entry-title"><a href="https://blog.vladimirm.com/2010/09/quickly-enable-gzip-compression-on-nginx/">Quickly enable gzip compression on Nginx</a></h3>
+            
+            <div class="entry-body"><p>I&rsquo;ve noticed today that css and javascript files are not getting
+gziped on my Nginx server. Gzip was turned on and it was working
+for html files but we have to tell nginx what additional content we
+need gziped
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-nginx" data-lang="nginx"><span style="display:flex;"><span><span style="color:#66d9ef">gzip</span> <span style="color:#66d9ef">on</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">gzip_http_version</span> <span style="color:#ae81ff">1</span><span style="color:#e6db74">.1</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">gzip_comp_level</span> <span style="color:#ae81ff">5</span>; <span style="color:#75715e"># compression level, from 1-9, 9 = max
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">gzip_types</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">text/plain</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">text/css</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">application/x-javascript</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">text/xml</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">application/xml</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">application/xml+rss</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">text/javascript</span>;</span></span></code></pre></div></p>
+<p>Just paste this code in http section of the nginx.conf file and
+you&rsquo;re done.</p>
+</div>
+            <a class="entry-date" href="https://blog.vladimirm.com/2010/09/quickly-enable-gzip-compression-on-nginx/">17:58</a>
+            
+        </article>
         
-    
-    
+        <article class="entry">
+            <h3 class="entry-title"><a href="https://blog.vladimirm.com/2010/09/better-sprintf-cakephp-stringinsert/">Better sprintf: CakePHP String::insert</a></h3>
+            
+            <div class="entry-body"><p>Today I was re-factoring my code a bit and in some places decided
+that string concatenation needs to go. Simple example:
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-php" data-lang="php"><span style="display:flex;"><span><span style="color:#f92672">&lt;?</span><span style="color:#a6e22e">php</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">echo</span> $html<span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">link</span>(
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">__</span>(<span style="color:#e6db74">&#39;Download&#39;</span>, <span style="color:#66d9ef">true</span>),
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">&#39;/&#39;</span><span style="color:#f92672">.</span>$material[<span style="color:#e6db74">&#39;dir&#39;</span>]<span style="color:#f92672">.</span><span style="color:#e6db74">&#39;/&#39;</span><span style="color:#f92672">.</span>$material[<span style="color:#e6db74">&#39;filename&#39;</span>]
+</span></span><span style="display:flex;"><span>  );
+</span></span><span style="display:flex;"><span><span style="color:#75715e">?&gt;</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span></code></pre></div>
+Easy answer is sprintf:
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-php" data-lang="php"><span style="display:flex;"><span><span style="color:#f92672">&lt;?</span><span style="color:#a6e22e">php</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">echo</span> $html<span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">link</span>(
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">__</span>(<span style="color:#e6db74">&#39;Download&#39;</span>, <span style="color:#66d9ef">true</span>),
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">sprintf</span>(
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#39;/%s/%s&#39;</span>,
+</span></span><span style="display:flex;"><span>      $material[<span style="color:#e6db74">&#39;dir&#39;</span>],
+</span></span><span style="display:flex;"><span>      $material[<span style="color:#e6db74">&#39;filename&#39;</span>]
+</span></span><span style="display:flex;"><span>    )
+</span></span><span style="display:flex;"><span>  );
+</span></span><span style="display:flex;"><span><span style="color:#75715e">?&gt;</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span></code></pre></div>
+But this isn&rsquo;t very descriptive.
+<a href="https://api.cakephp.org/class/string#method-Stringinsert">String::insert</a>
+does it the proper way:
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-php" data-lang="php"><span style="display:flex;"><span><span style="color:#f92672">&lt;?</span><span style="color:#a6e22e">php</span>
+</span></span><span style="display:flex;"><span>  <span style="color:#66d9ef">echo</span> $html<span style="color:#f92672">-&gt;</span><span style="color:#a6e22e">link</span>(
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">__</span>(<span style="color:#e6db74">&#39;Download&#39;</span>, <span style="color:#66d9ef">true</span>),
+</span></span><span style="display:flex;"><span>    <span style="color:#a6e22e">String</span><span style="color:#f92672">::</span><span style="color:#a6e22e">insert</span>(
+</span></span><span style="display:flex;"><span>      <span style="color:#e6db74">&#39;/:dir/:name&#39;</span>,
+</span></span><span style="display:flex;"><span>      <span style="color:#66d9ef">array</span>(
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#39;dir&#39;</span> <span style="color:#f92672">=&gt;</span> $material[<span style="color:#e6db74">&#39;dir&#39;</span>],
+</span></span><span style="display:flex;"><span>        <span style="color:#e6db74">&#39;name&#39;</span> <span style="color:#f92672">=&gt;</span> $material[<span style="color:#e6db74">&#39;filename&#39;</span>]
+</span></span><span style="display:flex;"><span>      )
+</span></span><span style="display:flex;"><span>    )
+</span></span><span style="display:flex;"><span>  );
+</span></span><span style="display:flex;"><span><span style="color:#75715e">?&gt;</span><span style="color:#960050;background-color:#1e0010">
+</span></span></span></code></pre></div>
+Now that&rsquo;s elegance.</p>
+</div>
+            <a class="entry-date" href="https://blog.vladimirm.com/2010/09/better-sprintf-cakephp-stringinsert/">16:32</a>
+            
+        </article>
         
-            <li>
-                <a href='https://blog.vladimirm.com/2010/09/better-sprintf-cakephp-stringinsert/'><aside class="dates">Sep 16</aside></a>
-                <a href='https://blog.vladimirm.com/2010/09/better-sprintf-cakephp-stringinsert/'>Better sprintf: CakePHP String::insert <h2></h2></a>
-            </li>
-        
+    </section>
     
-</ul>
+</div>
+
         <nav id="post-nav">
     
 </nav>

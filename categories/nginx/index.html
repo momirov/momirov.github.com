@@ -12,6 +12,8 @@
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/style.css">
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/highlight.css">
 		
+		<link rel="stylesheet" href="https://blog.vladimirm.com/css/stream.css">
+		
 
 		
 		<link rel="stylesheet" href="https://blog.vladimirm.com/css/monosocialiconsfont.css">
@@ -50,25 +52,63 @@
 </div>
 
 	<section id="wrapper" class="home">
-		<ul id="post-list">
+		<div class="stream">
     
-    
+    <section class="day">
+        <h2 class="day-date">May 11, 2011</h2>
         
-            <li>
-                <a href='https://blog.vladimirm.com/2011/05/apache-like-nginx-vhost-layout/'><aside class="dates">May 11</aside></a>
-                <a href='https://blog.vladimirm.com/2011/05/apache-like-nginx-vhost-layout/'>Apache-like Nginx vhost layout <h2></h2></a>
-            </li>
+        <article class="entry">
+            <h3 class="entry-title"><a href="https://blog.vladimirm.com/2011/05/apache-like-nginx-vhost-layout/">Apache-like Nginx vhost layout</a></h3>
+            
+            <div class="entry-body"><p>I love how apache vhost files are organized under Debian. We have
+two directories, one with all available sites (sites-available) and
+one with enabled sites (sites-enabled), enabled sites are just a
+symlink to conf file in sites-available directory. So if we want to
+enable one site just symlink it to sites-enabled directory and
+reload nginx, also when we need to disable a site we only delete
+the symlink for that vhost from sites-enabled. Because we only
+deleted symlink conf file remains if we want to enable that site
+again. All commands below are executed with root privileges! First
+thing first, we need to create directories for our config files, go
+into nginx conf directory (for me /opt/nginx/conf) and execute:</p></div>
+            <a class="entry-more" href="https://blog.vladimirm.com/2011/05/apache-like-nginx-vhost-layout/">[... 470 words]</a>
+            
+        </article>
         
+    </section>
     
-    
+    <section class="day">
+        <h2 class="day-date">September 16, 2010</h2>
         
-            <li>
-                <a href='https://blog.vladimirm.com/2010/09/quickly-enable-gzip-compression-on-nginx/'><aside class="dates">Sep 16</aside></a>
-                <a href='https://blog.vladimirm.com/2010/09/quickly-enable-gzip-compression-on-nginx/'>Quickly enable gzip compression on Nginx <h2></h2></a>
-            </li>
+        <article class="entry">
+            <h3 class="entry-title"><a href="https://blog.vladimirm.com/2010/09/quickly-enable-gzip-compression-on-nginx/">Quickly enable gzip compression on Nginx</a></h3>
+            
+            <div class="entry-body"><p>I&rsquo;ve noticed today that css and javascript files are not getting
+gziped on my Nginx server. Gzip was turned on and it was working
+for html files but we have to tell nginx what additional content we
+need gziped
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-nginx" data-lang="nginx"><span style="display:flex;"><span><span style="color:#66d9ef">gzip</span> <span style="color:#66d9ef">on</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">gzip_http_version</span> <span style="color:#ae81ff">1</span><span style="color:#e6db74">.1</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">gzip_comp_level</span> <span style="color:#ae81ff">5</span>; <span style="color:#75715e"># compression level, from 1-9, 9 = max
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">gzip_types</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">text/plain</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">text/css</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">application/x-javascript</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">text/xml</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">application/xml</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">application/xml+rss</span>
+</span></span><span style="display:flex;"><span>    <span style="color:#e6db74">text/javascript</span>;</span></span></code></pre></div></p>
+<p>Just paste this code in http section of the nginx.conf file and
+you&rsquo;re done.</p>
+</div>
+            <a class="entry-date" href="https://blog.vladimirm.com/2010/09/quickly-enable-gzip-compression-on-nginx/">17:58</a>
+            
+        </article>
         
+    </section>
     
-</ul>
+</div>
+
         <nav id="post-nav">
     
 </nav>
