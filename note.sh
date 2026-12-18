@@ -12,7 +12,7 @@ while [ -e "$file" ]; do
   n=$((n + 1))
 done
 
-template=$(printf '+++\ndate = "%s"\ntitle = ""\n+++\n' "$(date +%Y-%m-%dT%H:%M:%S%:z)")
+template=$(printf -- '---\ndate: %s\ntitle: ""\n---\n' "$(date +%Y-%m-%dT%H:%M:%S%:z)")
 mkdir -p content/note
 
 if [ $# -gt 0 ]; then
