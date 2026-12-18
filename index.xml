@@ -6,8 +6,15 @@
 		<description>Recent content on Vladimir Momirov</description>
 		<generator>Hugo</generator>
 		<language>en-us</language>
-		<lastBuildDate>Wed, 19 Oct 2016 12:52:06 +0200</lastBuildDate>
+		<lastBuildDate>Fri, 18 Dec 2026 12:50:58 +0100</lastBuildDate>
 		<atom:link href="https://blog.vladimirm.com/index.xml" rel="self" type="application/rss+xml" />
+		<item>
+			<title>Are software factories really outdated?</title>
+			<link>https://blog.vladimirm.com/note/2026-12-18-1250/</link>
+			<pubDate>Fri, 18 Dec 2026 12:50:58 +0100</pubDate>
+			<guid>https://blog.vladimirm.com/note/2026-12-18-1250/</guid>
+			<description>&lt;p&gt;&lt;a href=&#34;https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/&#34;&gt;Stanislav&lt;/a&gt; is making a point that with AI model improvements old workflows get outdated fast.&lt;/p&gt;&#xA;&lt;p&gt;Learning fundamentals can&amp;rsquo;t be outdated that fast. Learn what is agent loop, how tools are called, what is a good tool design, security best practices.&lt;/p&gt;&#xA;&lt;p&gt;You can build on top of that knowledge, those are the building blocks.&lt;/p&gt;&#xA;</description>
+		</item>
 		<item>
 			<title>Fix kswapd0 using 100% CPU on Amazon EC2</title>
 			<link>https://blog.vladimirm.com/2016/10/fix-kswapd0-using-100-cpu-on-amazon-ec2/</link>
