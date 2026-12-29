@@ -6,7 +6,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="author" content="Vladimir Momirov">
 		<meta name="description" content="Personal blog about web development">
-		<meta name="generator" content="Hugo 0.172.3">
+		<meta name="generator" content="Hugo 0.173.2">
 		<title>Better sprintf: CakePHP String::insert &middot; Vladimir Momirov</title>
 		<link rel="icon" href="https://blog.vladimirm.com/favicon.ico" sizes="32x32">
 		<link rel="icon" href="https://blog.vladimirm.com/favicon.svg" type="image/svg+xml">
@@ -54,8 +54,7 @@ that string concatenation needs to go. Simple example:
 </span></span><span class="line"><span class="cl">    <span class="nx">__</span><span class="p">(</span><span class="s1">&#39;Download&#39;</span><span class="p">,</span> <span class="k">true</span><span class="p">),</span>
 </span></span><span class="line"><span class="cl">    <span class="s1">&#39;/&#39;</span><span class="o">.</span><span class="nv">$material</span><span class="p">[</span><span class="s1">&#39;dir&#39;</span><span class="p">]</span><span class="o">.</span><span class="s1">&#39;/&#39;</span><span class="o">.</span><span class="nv">$material</span><span class="p">[</span><span class="s1">&#39;filename&#39;</span><span class="p">]</span>
 </span></span><span class="line"><span class="cl">  <span class="p">);</span>
-</span></span><span class="line"><span class="cl"><span class="cp">?&gt;</span><span class="err">
-</span></span></span></code></pre></div>
+</span></span><span class="line"><span class="cl"><span class="cp">?&gt;</span></span></span></code></pre></div>
 Easy answer is sprintf:
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-php" data-lang="php"><span class="line"><span class="cl"><span class="o">&lt;?</span><span class="nx">php</span>
 </span></span><span class="line"><span class="cl">  <span class="k">echo</span> <span class="nv">$html</span><span class="o">-&gt;</span><span class="na">link</span><span class="p">(</span>
@@ -66,8 +65,7 @@ Easy answer is sprintf:
 </span></span><span class="line"><span class="cl">      <span class="nv">$material</span><span class="p">[</span><span class="s1">&#39;filename&#39;</span><span class="p">]</span>
 </span></span><span class="line"><span class="cl">    <span class="p">)</span>
 </span></span><span class="line"><span class="cl">  <span class="p">);</span>
-</span></span><span class="line"><span class="cl"><span class="cp">?&gt;</span><span class="err">
-</span></span></span></code></pre></div>
+</span></span><span class="line"><span class="cl"><span class="cp">?&gt;</span></span></span></code></pre></div>
 But this isn&rsquo;t very descriptive.
 <a href="https://api.cakephp.org/class/string#method-Stringinsert">String::insert</a>
 does it the proper way:
@@ -82,8 +80,7 @@ does it the proper way:
 </span></span><span class="line"><span class="cl">      <span class="p">)</span>
 </span></span><span class="line"><span class="cl">    <span class="p">)</span>
 </span></span><span class="line"><span class="cl">  <span class="p">);</span>
-</span></span><span class="line"><span class="cl"><span class="cp">?&gt;</span><span class="err">
-</span></span></span></code></pre></div>
+</span></span><span class="line"><span class="cl"><span class="cp">?&gt;</span></span></span></code></pre></div>
 Now that&rsquo;s elegance.</p>
 </div>
                 <a class="entry-date" href="https://blog.vladimirm.com/2010/09/better-sprintf-cakephp-stringinsert/">September 16, 2010 · 16:32</a>
@@ -169,6 +166,7 @@ Now that&rsquo;s elegance.</p>
         © Copyright 2026 Vladimir Momirov
     
     </p>
+    <p class="small">Written by me, not AI.</p>
 </footer>
 
         </section>
